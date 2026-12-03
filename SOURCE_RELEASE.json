@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "d3f5ffbd3c4b2293fec939932b1b4c61138b5ae3",
+  "sourceCommit": "f5a8ed3cbefd006ed122a5f2a35dd1da48cd9da2",
   "historyCopied": false,
   "files": [
     {
@@ -37,7 +37,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "a605273baff3353e23007f073fa337475d06cc08785e4f88d60c0df87b4bcbb5"
+      "sha256": "9850e792459318d01fee4df68f146bc30d6a2a935c1c02335c113dd641f384c1"
     },
     {
       "path": "adapters/intake.mjs",
@@ -181,7 +181,7 @@
     },
     {
       "path": "docs/images/overview.png",
-      "sha256": "e7ce65c330f88ffd3e85fe09dfbde160a0d5174358af9341579dfc3d458a4f5a"
+      "sha256": "4f9019f421cef8f4e196497c7e732bd76c328d1176dcaaff3bb4fdc45b2005d9"
     },
     {
       "path": "docs/release-files.txt",
@@ -473,15 +473,15 @@
     },
     {
       "path": "docs/images/expanded.png",
-      "sha256": "7856f2640372dcb57797943b4ed9dafa93aaf31a867fff3e74415cf130bbb352"
+      "sha256": "e475f9c15384ad3c5b79e27e9c802f47685e648b60b556689fd3181105c4d3a3"
     },
     {
       "path": "docs/images/mobile.png",
-      "sha256": "e5e5c5b824477b7919fd8b0a757a76f6ccde0d73fc878326c3ab9f94bbd10a25"
+      "sha256": "bc2b6ff22b69ff4076475b2fbe574729e83a707a3c48bba86430c6f14c1861cf"
     },
     {
       "path": "docs/images/strength-split.png",
-      "sha256": "4495511d198dd92fc97216de9c9118cb76b21e6dbd2d1f70db8a9a3276d2ca14"
+      "sha256": "b090880fe45b9b3742b5b961b9d668bce7720bb31d188464e66a91b0df4a9a8e"
     }
   ]
 }

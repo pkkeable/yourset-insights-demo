@@ -14,7 +14,7 @@ No account, health export or model API is required. The demo uses independently 
 
 ## A short walkthrough
 
-1. **Read the shared timeline.** Weight and Strength start selected. Add any supported metric, inspect one week across the tracks, then open Daily records for the observations behind it. Strength overlays Bench, Squat and Row; the Strength tab can split them into separate charts.
+1. **Read the shared timeline.** Weight and Strength start selected. Add any supported metric, inspect one week across the tracks, then open Daily records for the observations behind it. Strength overlays Bench, Squat and Row; the Strength view can split them into separate charts.
 2. **Challenge the explanation.** Open Investigations. Compare supporting observations, conflicting evidence and gaps. More logged calories and fewer steps can accompany slower weight loss; the app does not assign causal percentages or prescribe a calorie cut.
 3. **Choose what to do.** Accept a bounded action, write an adjustment, defer, reject or continue unchanged. Only an explicit target edit changes the dated plan.
 4. **Return and review.** Load the independent synthetic follow-up, then finish a review. History retains the original assessment, plan and evidence snapshot alongside the later outcome. It never rewrites the earlier conclusion to fit what happened next.
