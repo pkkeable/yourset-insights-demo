@@ -1,0 +1,167 @@
+{
+  "services": {
+    "db": {
+      "image": "public.ecr.aws/supabase/postgres:17.6.1.167@sha256:6942962433a569e87f228b4d4ab7e11db5deca64e43babb3a038443ad6c4f1bb",
+      "environment": {
+        "POSTGRES_PASSWORD": "${DB_PASSWORD:?}",
+        "POSTGRES_DB": "postgres",
+        "PGPORT": "5432"
+      },
+      "command": [
+        "postgres",
+        "-c",
+        "config_file=/etc/postgresql/postgresql.conf",
+        "-c",
+        "log_statement=none",
+        "-c",
+        "log_min_error_statement=panic"
+      ],
+      "ports": ["127.0.0.1:${DB_PORT:?}:5432"],
+      "volumes": [
+        "records:/var/lib/postgresql/data",
+        "db-config:/etc/postgresql-custom"
+      ],
+      "healthcheck": {
+        "test": ["CMD", "pg_isready", "-U", "postgres", "-h", "127.0.0.1"],
+        "interval": "2s",
+        "timeout": "3s",
+        "retries": 60
+      },
+      "logging": {
+        "driver": "none"
+      },
+      "restart": "no",
+      "labels": {
+        "local.yourset.installation": "${INSTALL_ID:?}"
+      }
+    },
+    "auth": {
+      "image": "public.ecr.aws/supabase/gotrue:v2.196.0@sha256:c0c25187a6b835e65a6f6e6c6b39d090e832d40e6de5186f2c038e0411944232",
+      "depends_on": {
+        "db": {
+          "condition": "service_healthy"
+        }
+      },
+      "environment": {
+        "GOTRUE_API_HOST": "0.0.0.0",
+        "GOTRUE_API_PORT": "9999",
+        "API_EXTERNAL_URL": "http://127.0.0.1:${API_PORT:?}/auth/v1",
+        "GOTRUE_DB_DRIVER": "postgres",
+        "GOTRUE_DB_DATABASE_URL": "${AUTH_DB_URI:?}",
+        "GOTRUE_SITE_URL": "http://127.0.0.1:${APP_PORT:?}",
+        "GOTRUE_DISABLE_SIGNUP": "true",
+        "GOTRUE_JWT_ADMIN_ROLES": "service_role",
+        "GOTRUE_JWT_AUD": "authenticated",
+        "GOTRUE_JWT_DEFAULT_GROUP_NAME": "authenticated",
+        "GOTRUE_JWT_EXP": "3600",
+        "GOTRUE_JWT_SECRET": "${JWT_SECRET:?}",
+        "GOTRUE_EXTERNAL_EMAIL_ENABLED": "true",
+        "GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED": "false",
+        "GOTRUE_MAILER_AUTOCONFIRM": "true",
+        "GOTRUE_MFA_TOTP_ENROLL_ENABLED": "true",
+        "GOTRUE_MFA_TOTP_VERIFY_ENABLED": "true",
+        "GOTRUE_MFA_MAX_ENROLLED_FACTORS": "3",
+        "GOTRUE_EXTERNAL_PHONE_ENABLED": "false",
+        "GOTRUE_LOG_LEVEL": "error"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "wget",
+          "--spider",
+          "-q",
+          "http://127.0.0.1:9999/health"
+        ],
+        "interval": "2s",
+        "timeout": "3s",
+        "retries": 60
+      },
+      "logging": {
+        "driver": "none"
+      },
+      "restart": "no",
+      "labels": {
+        "local.yourset.installation": "${INSTALL_ID:?}"
+      }
+    },
+    "rest": {
+      "image": "public.ecr.aws/supabase/postgrest:v16.2@sha256:85258123312dc496ad4c2ed832154a65e9746f84df0d6d09b44229ff9230c08e",
+      "depends_on": {
+        "db": {
+          "condition": "service_healthy"
+        }
+      },
+      "environment": {
+        "PGRST_DB_URI": "${REST_DB_URI:?}",
+        "PGRST_DB_SCHEMAS": "public",
+        "PGRST_DB_ANON_ROLE": "anon",
+        "PGRST_JWT_SECRET": "${JWT_SECRET:?}",
+        "PGRST_LOG_LEVEL": "crit"
+      },
+      "logging": {
+        "driver": "none"
+      },
+      "restart": "no",
+      "labels": {
+        "local.yourset.installation": "${INSTALL_ID:?}"
+      }
+    },
+    "gateway": {
+      "image": "public.ecr.aws/supabase/kong:2.8.1@sha256:1b53405d8680a09d6f44494b7990bf7da2ea43f84a258c59717d4539abf09f6d",
+      "depends_on": {
+        "auth": {
+          "condition": "service_healthy"
+        },
+        "rest": {
+          "condition": "service_started"
+        }
+      },
+      "environment": {
+        "KONG_DATABASE": "off",
+        "KONG_DECLARATIVE_CONFIG": "/etc/kong/routes.yml",
+        "KONG_PROXY_LISTEN": "0.0.0.0:8000",
+        "KONG_ADMIN_LISTEN": "off",
+        "KONG_PROXY_ACCESS_LOG": "/dev/null",
+        "KONG_PROXY_ERROR_LOG": "/dev/null",
+        "KONG_DNS_ORDER": "LAST,A,CNAME"
+      },
+      "volumes": ["${INSTALL_SOURCE:?}/gateway.yml:/etc/kong/routes.yml:ro"],
+      "ports": ["127.0.0.1:${API_PORT:?}:8000"],
+      "logging": {
+        "driver": "none"
+      },
+      "restart": "no",
+      "labels": {
+        "local.yourset.installation": "${INSTALL_ID:?}"
+      },
+      "healthcheck": {
+        "test": ["CMD", "kong", "health"],
+        "interval": "2s",
+        "timeout": "3s",
+        "retries": 30
+      }
+    }
+  },
+  "volumes": {
+    "records": {
+      "labels": {
+        "local.yourset.installation": "${INSTALL_ID:?}"
+      }
+    },
+    "db-config": {
+      "labels": {
+        "local.yourset.installation": "${INSTALL_ID:?}"
+      }
+    }
+  },
+  "networks": {
+    "default": {
+      "driver_opts": {
+        "com.docker.network.bridge.host_binding_ipv4": "127.0.0.1"
+      },
+      "labels": {
+        "local.yourset.installation": "${INSTALL_ID:?}"
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "ffb7a900ee0885aacfb5b2f6ec35c08d806b20d2",
+  "sourceCommit": "d3f5ffbd3c4b2293fec939932b1b4c61138b5ae3",
   "historyCopied": false,
   "files": [
     {
@@ -17,15 +17,11 @@
     },
     {
       "path": ".github/workflows/privacy.yml",
-      "sha256": "23f9c0819a86bfc8d2b7b2d05e8a70ebc5a3e8d64c0977cb6f88e1311d5c6253"
+      "sha256": "b518682545350d668eb10669b89238f013503cf1eb1b61d73c0a8b13096823bc"
     },
     {
       "path": ".gitignore",
-      "sha256": "782177b0a8fb06a01392cc373854687eaca18a5dabcac0755c8fa3f37e683d3b"
-    },
-    {
-      "path": ".gitleaksignore",
-      "sha256": "b1d8b8c1bf97609108517fffde872630193a2ad2822c60c0b3a3a1297698384a"
+      "sha256": "6ce5fee7224630e205fd3ce7ebc51065bb25e4fd8983fa825badf7abeab8fbc8"
     },
     {
       "path": ".prettierignore",
@@ -132,16 +128,12 @@
       "sha256": "84de2d960d36ccd977c4dfcdc755a0366e075e2b71542533674369e38f9b851f"
     },
     {
-      "path": "dev/local/timeline-demo.mjs",
-      "sha256": "95e662729795b98e2f01c2b77aba87e109726b369a52154dc9b3f097cbe8d968"
-    },
-    {
       "path": "docs/AUTH_CONTRACT.md",
       "sha256": "40749b3409edcd22686d1470e958f79a3ae03241d46f1eff47b13b3913db52c9"
     },
     {
       "path": "docs/CAPABILITIES.md",
-      "sha256": "2dfda909994cff96f6ce9d955970dd3aa821f0b7cde31cf32c41129ef5e68885"
+      "sha256": "9e2d89d04c696e23aad782e4c9dd929c10671d38c8e2be13d7936dc1d68ac3bd"
     },
     {
       "path": "docs/COMMAND_CONTRACTS.md",
@@ -173,7 +165,7 @@
     },
     {
       "path": "docs/RUNBOOK.md",
-      "sha256": "791087d22dd83529e7b7563794993583d767d573a264435547b6349bdaf1a501"
+      "sha256": "3d7c4e168307ff62271b68668e2d1de27991bc872f034270ac3b9f7ef0c85444"
     },
     {
       "path": "docs/SOURCES.md",
@@ -188,24 +180,44 @@
       "sha256": "e1062b5813c088a02e3aef6065dd5367264853379bf05cc4f5a0903710180324"
     },
     {
-      "path": "docs/images/expanded.png",
-      "sha256": "7856f2640372dcb57797943b4ed9dafa93aaf31a867fff3e74415cf130bbb352"
-    },
-    {
-      "path": "docs/images/mobile.png",
-      "sha256": "e5e5c5b824477b7919fd8b0a757a76f6ccde0d73fc878326c3ab9f94bbd10a25"
-    },
-    {
       "path": "docs/images/overview.png",
       "sha256": "e7ce65c330f88ffd3e85fe09dfbde160a0d5174358af9341579dfc3d458a4f5a"
     },
     {
-      "path": "docs/images/strength-split.png",
-      "sha256": "4495511d198dd92fc97216de9c9118cb76b21e6dbd2d1f70db8a9a3276d2ca14"
+      "path": "docs/release-files.txt",
+      "sha256": "838c6bc69cdd3978da52ff9df703d711f9f5aeba2c5cac24ac0aa0f5e18e1479"
     },
     {
-      "path": "docs/release-files.txt",
-      "sha256": "561f0ac259829025471bbff7eb6e3655a80a3aa5f822b4d65ac5b582012f775f"
+      "path": "install/mac/README.md",
+      "sha256": "855e208ac4757b3406f89e553aba25229fc41460182e83ac425e27565e15a7a8"
+    },
+    {
+      "path": "install/mac/cli.mjs",
+      "sha256": "2129eb0341e391551ed25c1538f0f4afc373f410709eb5d9642142ef13ad4284"
+    },
+    {
+      "path": "install/mac/compose.json",
+      "sha256": "d2c90a4ee62abcbcaf3852d74bd3f4e4b3ef51664387a3a3db50bb30450eee9a"
+    },
+    {
+      "path": "install/mac/gateway.yml",
+      "sha256": "27bb64826818c039f65ab144c15d1ea54a9bff1dcaac477394d5b651b76384a2"
+    },
+    {
+      "path": "install/mac/runtime.mjs",
+      "sha256": "82c087d47ee6a1b56363dc11d90e13da846b70fbfb6a7ae3e494ccab212374c8"
+    },
+    {
+      "path": "install/mac/serve.mjs",
+      "sha256": "37291f27029101f57cb6b768c7bf940c78caf9717e862a7d40fb0271b5b15c19"
+    },
+    {
+      "path": "install/mac/supabase/migrations/20260929010336_retained_product.sql",
+      "sha256": "c763073dd88ea9fe1cf1162443249cf033d4e5d54b35362d945bcd1127fe6dd0"
+    },
+    {
+      "path": "install/mac/verify.mjs",
+      "sha256": "61c7a90552477838d6ee592676aad125e0fec3ca7aa5722558979783c00e51ba"
     },
     {
       "path": "package-lock.json",
@@ -213,7 +225,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "427156de7f190dca47a0d409a199daf271eada330194fb1dcae14293c759175a"
+      "sha256": "0c5917cdf974bc55591034474b12f5e096dfd2975af96498813b2be4d5ec7620"
     },
     {
       "path": "private-api/auth.mjs",
@@ -324,16 +336,8 @@
       "sha256": "c66fb0181d844e0ec4a42b6fdc4e04a732e0095e97895fd7ba214641a0ac9dbd"
     },
     {
-      "path": "src/returning-lifter.mjs",
-      "sha256": "2c9843f559d4273d5223da38a74f5471c5193d0a262d24983f1515a10700a74b"
-    },
-    {
       "path": "src/scenarios.mjs",
       "sha256": "e40d919fe06971d095b53246c3065970c8c503fd144371f978d11e710265fe4c"
-    },
-    {
-      "path": "src/timeline.mjs",
-      "sha256": "a2faf89a3a8a98208007a554d79ac7dfc84586db86dceeefd63723a4165d9bae"
     },
     {
       "path": "supabase/migrations/20260912162736_private_landing.sql",
@@ -358,6 +362,10 @@
     {
       "path": "tests/design.test.mjs",
       "sha256": "b046731387cd3712ee6a776ccab1793f1c924dc80f7e654760664c344895489b"
+    },
+    {
+      "path": "tests/installation.test.mjs",
+      "sha256": "055c2f72ebb2865512a00a32b3ec15d1783dba698f4f6b041ec501f6533cd28d"
     },
     {
       "path": "tests/long-horizon.test.mjs",
@@ -404,16 +412,12 @@
       "sha256": "58f548cfeaf1b08aa2d7228a36b5960367c015a9753003847657adc15ed8a6be"
     },
     {
-      "path": "tests/timeline.test.mjs",
-      "sha256": "78d53cdae733f597d007ec6febb0e4ba56fd2f49367e47a393563f8f99c5b01b"
-    },
-    {
       "path": "vercel.json",
       "sha256": "c9b02be767a5e625cc2339a92907fb01b00698e2f12c73a6e547a90e2d2e5fdc"
     },
     {
       "path": "web/app.mjs",
-      "sha256": "250cced96607d05bcf750f4bf36f0e90c515a3b7a26dfedf9e1ecce66e8dcaae"
+      "sha256": "49d6bc3b1ee72fda48b23f874f3419139d2180a5c11fa9ddbaefbb1982e5d1df"
     },
     {
       "path": "web/assets/DM-Sans-OFL.txt",
@@ -445,11 +449,39 @@
     },
     {
       "path": "web/style.css",
-      "sha256": "05a824288f9ebde2e217e58958e3753fced017b50b58d140334861fa642792cb"
+      "sha256": "828905dff3794db8ce58879a1e924c095b99bf3b56fea0cf6cecee92a78b286c"
+    },
+    {
+      "path": "src/returning-lifter.mjs",
+      "sha256": "2c9843f559d4273d5223da38a74f5471c5193d0a262d24983f1515a10700a74b"
+    },
+    {
+      "path": "src/timeline.mjs",
+      "sha256": "a2faf89a3a8a98208007a554d79ac7dfc84586db86dceeefd63723a4165d9bae"
     },
     {
       "path": "web/timeline-view.mjs",
-      "sha256": "3b1aa0b35bbdaed9385a794390620d775ee83f531e2d1b99ab29cb2d80d499c4"
+      "sha256": "34e6a1f60debb3fedbf2c152f76dee90ef31d2a6e6179a8df564b7f68e2d93bb"
+    },
+    {
+      "path": "tests/timeline.test.mjs",
+      "sha256": "904d8f5c2b12ce1a07b49027b6a93925e9f5db81d2c9ab210c5e4bb650ef1f86"
+    },
+    {
+      "path": "dev/local/timeline-demo.mjs",
+      "sha256": "95e662729795b98e2f01c2b77aba87e109726b369a52154dc9b3f097cbe8d968"
+    },
+    {
+      "path": "docs/images/expanded.png",
+      "sha256": "7856f2640372dcb57797943b4ed9dafa93aaf31a867fff3e74415cf130bbb352"
+    },
+    {
+      "path": "docs/images/mobile.png",
+      "sha256": "e5e5c5b824477b7919fd8b0a757a76f6ccde0d73fc878326c3ab9f94bbd10a25"
+    },
+    {
+      "path": "docs/images/strength-split.png",
+      "sha256": "4495511d198dd92fc97216de9c9118cb76b21e6dbd2d1f70db8a9a3276d2ca14"
     }
   ]
 }

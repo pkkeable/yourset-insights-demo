@@ -21,7 +21,9 @@
     "prepare": "git config core.hooksPath .githooks || true",
     "test:product-slice": "node dev/local/run.mjs",
     "test:auth": "node dev/local/run.mjs auth",
-    "test:demo": "node dev/local/demo.mjs"
+    "test:demo": "node dev/local/demo.mjs",
+    "install:mac": "node install/mac/cli.mjs",
+    "test:installation": "node install/mac/verify.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.116.0",

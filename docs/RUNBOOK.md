@@ -4,6 +4,14 @@
 
 The synthetic demo is working. The collector and signed-ingestion reference are locally tested. Private database DDL and role/claim tests may be deployed independently, but an empty protected database is not a working personal reporting system. The authenticated private UI and dashboard read run against disposable local integration services. They are not yet a persistent personal installation. Source ingestion, operational key custody, backups and scheduling remain incomplete.
 
+## Retained installation candidate
+
+Use the separate [Mac installation guide](../install/mac/README.md) for the
+synthetic-only retained runtime and backup/restore rehearsal. Do not use the
+disposable test launcher for personal records. An encrypted external backup
+is pending; same-Mac archives do not satisfy hardware-loss recovery. No
+personal import or scheduled service is enabled by this candidate.
+
 ## Secure Garmin validation
 
 Use Python 3.12+ and an isolated environment. The reviewed transitive install is hash-locked:

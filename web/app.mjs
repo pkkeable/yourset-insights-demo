@@ -1,6 +1,12 @@
 import { returningLifter } from "../src/returning-lifter.mjs";
 import { timelineAssessment } from "../src/timeline.mjs";
-import { timelineView, bindTimeline, weekLabel } from "./timeline-view.mjs";
+import {
+  timelineView,
+  bindTimeline,
+  weekLabel,
+  showAdjustmentInvestigationsLink,
+  investigationHeroLead,
+} from "./timeline-view.mjs";
 import { overviewCards } from "./overview-view.mjs";
 import {
   SCENARIOS,
@@ -536,7 +542,8 @@ function execution(a) {
 }
 function adjustment(a) {
   const active = history.filter((d) => d.status === "active");
-  return `<section class="card adjustment" tabindex="-1" aria-labelledby="adjustment-title"><div class="card-head"><div><span class="eyebrow">Your decision & review</span><h2 id="adjustment-title">${active.length ? `${active.length} active decision${active.length > 1 ? "s" : ""}` : "No active adjustment"}</h2></div><button class="text-button" data-page="Investigations">${history.length ? "Decision history" : "Choose a next step"} →</button></div>${
+  const showNav = showAdjustmentInvestigationsLink(page);
+  return `<section class="card adjustment" tabindex="-1" aria-labelledby="adjustment-title"><div class="card-head"><div><span class="eyebrow">Your decision & review</span><h2 id="adjustment-title">${active.length ? `${active.length} active decision${active.length > 1 ? "s" : ""}` : "No active adjustment"}</h2></div>${showNav ? `<button class="text-button" data-page="Investigations">${history.length ? "Decision history" : "Choose a next step"} →</button>` : ""}</div>${
     active.length
       ? active
           .map((d) => {
@@ -605,9 +612,9 @@ function overview(a) {
     ]);
   for (const item of d.priorities)
     if (notes.length < 3) notes.push([item.title, displayEvidence(item)]);
-  return `<section class="overview-brief"><div><span class="eyebrow">Your briefing · ${a.periodDays} days</span><h2>${esc(d.headline)}</h2><p>${privateSlice ? esc(d.caveat) : `${weekLabel({ from: a.current.from, to: a.current.to })}${a.timelineAssessment ? ` · Strength assessment: ${a.timelineAssessment.keys.map((key) => esc(key.split("|")[0])).join(", ")}` : ""}`}</p></div><div class="brief-next"><span class="eyebrow">Next step</span><p>${esc(d.next)}</p><button class="primary" data-page="Investigations">Review evidence →</button></div></section>
+  return `<section class="overview-brief"><div><span class="eyebrow">Your briefing · ${a.periodDays} days</span>${!privateSlice ? '<p class="overview-framing">Weight, lifts and food in one view. See what changed, where data is missing and what to consider next.</p>' : ""}<h2>${esc(d.headline)}</h2><p>${privateSlice ? esc(d.caveat) : `${weekLabel({ from: a.current.from, to: a.current.to })}${a.timelineAssessment ? ` · Strength assessment: ${a.timelineAssessment.keys.map((key) => esc(key.split("|")[0])).join(", ")}` : ""}`}</p></div><div class="brief-next"><span class="eyebrow">Next step</span><p>${esc(d.next)}</p><button class="primary" data-page="Investigations">Review evidence →</button></div></section>
  ${privateSlice ? overviewCards(data, a, chartState) : timelineView(data, a, timelineState)}
- ${!privateSlice ? `<section class="timeline-conclusion"><div class="decision-prompt"><h2>Continue, or review the plan?</h2><button class="text-button" data-page="Investigations">Review evidence & decide →</button></div><details><summary>How to read this</summary><p>${esc(d.caveat)}</p><p>${esc(d.next)}</p><p>Nothing changes until you record a decision.</p></details></section>` : ""}
+ ${!privateSlice ? `<section class="timeline-conclusion"><div class="decision-prompt"><h2>Continue, or review the plan?</h2><button class="primary" data-page="Investigations">Review evidence & decide →</button></div><details><summary>How to read this</summary><p>${esc(d.caveat)}</p><p>${esc(d.next)}</p><p>Nothing changes until you record a decision.</p></details></section>` : ""}
  ${privateSlice ? `<section class="review-notes"><h2>Review notes</h2><div class="review-note-grid">${notes.map(([title, text]) => `<article><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`).join("")}</div></section>` : ""}
  ${privateSlice || history.length ? adjustment(a) : ""}
  ${privateSlice ? `<details class="full-debrief"><summary>Full debrief <span>Execution, comparisons & source evidence</span></summary>${detailedOverview(a)}</details>` : ""}`;
@@ -695,7 +702,11 @@ function nutrition(a) {
   )}</div>`;
 }
 function investigation(a) {
-  return `<div class="hero"><span class="eyebrow">Investigation · rule ${a.ruleVersion}</span><h2>${esc(a.title)}</h2><p>${esc(a.timelineAssessment?.next ?? dashboard(data, a, history).next)} No new numerical target is prescribed. Accepting records this bounded action; only an explicit edit changes targets.</p></div><div class="grid two-col"><div class="card"><h2>Supporting and competing evidence</h2>${a.timelineAssessment ? `<p>${esc(a.timelineAssessment.detail)}</p><p>The headline compares completed weekly buckets within the selected window. The debrief below compares the full selected period with its preceding period, which may have no observations.</p>` : ""}${evidence(a)}<div class="divider"></div><h3>Limits of the explanation</h3>${a.limitations.map((x) => `<p><small>${x}</small></p>`).join("")}</div><div><div class="card"><h2>Choose the next step</h2><form id="decision-form" class="form"><label>Decision<select name="choice"><option value="accept">Accept the bounded review action</option><option value="edit">Edit · enter my own adjustment</option><option value="defer">Defer</option><option value="reject">Reject</option><option value="continue_unchanged">Continue unchanged</option></select></label><label>Reason or adjustment<textarea name="reason" placeholder="What will you do, and what evidence will you review?"></textarea></label><div class="form-grid"><label>Effective date<input name="effective" type="date" required min="${data.clock}" value="${data.clock}"></label><label>Review checkpoint (optional)<input name="review" type="date" min="${data.clock}" value=""></label></div><div id="target-inputs" hidden><p><small>Optional user-entered targets. The software does not prescribe or validate these values.</small></p><div class="form-grid"><label>Energy target (kcal/day)<input type="number" min="1" name="calories"></label><label>Protein target (g/day)<input type="number" min="1" name="protein"></label></div></div><button class="primary">Record decision</button></form><div id="message" role="status">${esc(message)}</div><small>${privateSlice ? "Plans, decisions and reviews are saved to the local server. History preserves the evidence available when you acted." : "Stored only in this tab. Synthetic records reset when reloaded."}</small></div><div style="height:18px"></div>${adjustment(a)}${decision?.status === "active" ? followup(a) : ""}${history.length ? historyView() : ""}</div></div>`;
+  const heroCopy = investigationHeroLead(
+    a.timelineAssessment?.next,
+    dashboard(data, a, history).next,
+  );
+  return `<div class="hero investigation-hero"><span class="eyebrow">Investigation · rule ${a.ruleVersion}</span><h2>${esc(a.title)}</h2><p>${esc(heroCopy)}</p></div><div class="grid two-col investigation-layout"><div class="card evidence-card"><h2>Supporting and competing evidence</h2>${a.timelineAssessment ? `<div class="evidence-intro"><p>${esc(a.timelineAssessment.detail)}</p><p>${"The headline compares completed weekly buckets within the selected window. The debrief below compares the full selected period with its preceding period, which may have no observations."}</p></div>` : ""}${evidence(a)}<div class="divider"></div><h3>Limits of the explanation</h3><div class="limits-list">${a.limitations.map((x) => `<p><small>${x}</small></p>`).join("")}</div></div><div class="decision-column"><div class="card decision-form-card"><h2>Choose the next step</h2><form id="decision-form" class="form"><label>Decision<select name="choice"><option value="accept">Accept the bounded review action</option><option value="edit">Edit · enter my own adjustment</option><option value="defer">Defer</option><option value="reject">Reject</option><option value="continue_unchanged">Continue unchanged</option></select></label><label>Reason or adjustment<textarea name="reason" placeholder="What will you do, and what evidence will you review?"></textarea></label><div class="form-grid"><label>Effective date<input name="effective" type="date" required min="${data.clock}" value="${data.clock}"></label><label>Review checkpoint (optional)<input name="review" type="date" min="${data.clock}" value=""></label></div><div id="target-inputs" hidden><p><small>Optional user-entered targets. The software does not prescribe or validate these values.</small></p><div class="form-grid"><label>Energy target (kcal/day)<input type="number" min="1" name="calories"></label><label>Protein target (g/day)<input type="number" min="1" name="protein"></label></div></div><button class="primary">Record decision</button></form><div id="message" role="status">${esc(message)}</div><small class="form-footnote">${privateSlice ? "Plans, decisions and reviews are saved to the local server. History preserves the evidence available when you acted." : "Stored only in this tab. Synthetic records reset when reloaded."}</small></div>${adjustment(a)}${decision?.status === "active" ? followup(a) : ""}${history.length ? historyView() : ""}</div></div>`;
 }
 function followup(a) {
   const r = reassess(decision, data);

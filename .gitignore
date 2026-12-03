@@ -58,3 +58,6 @@ visual-comparison/
 
 # Local hosting account linkage is not release source.
 .vercel/
+
+# Installer CLI metadata is generated, not release source.
+/install/mac/supabase/.temp/

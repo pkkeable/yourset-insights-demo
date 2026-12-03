@@ -11,7 +11,13 @@ import {
 } from "../src/timeline.mjs";
 import { analyze, decide, editPlan, usMeasure } from "../src/metrics.mjs";
 import { scenario, addSyntheticFollowup } from "../src/scenarios.mjs";
-import { timelineModel, timelineView } from "../web/timeline-view.mjs";
+import {
+  timelineModel,
+  timelineView,
+  plotX,
+  showAdjustmentInvestigationsLink,
+  investigationHeroLead,
+} from "../web/timeline-view.mjs";
 const rounded = (v) => (v === null ? null : Math.round(v * 1000) / 1000);
 const setup = () => {
   const data = returningLifter(),
@@ -230,4 +236,103 @@ test("headline names only lift groups with eligible three-week comparisons", () 
     timelineAssessment(data, analyze(data, 56)).title,
     "Weight down. Bench weekly maximum loads unchanged for three weeks.",
   );
+});
+
+test("timeline caption appends shaded-band note only when 3-week assessment band is shown", () => {
+  const { data, a } = setup();
+  const withBand = timelineView(data, a, {
+    metrics: ["weight", "strength"],
+    week: null,
+    anchor: null,
+    recordMetric: "weight",
+  });
+  assert.match(
+    withBand,
+    /Weeks ending · independent scales · complete Monday–Sunday buckets · Shaded band: 3-week assessment window/,
+  );
+  const withoutBandMetrics = timelineView(data, a, {
+    metrics: ["sleep"],
+    week: null,
+    anchor: null,
+    recordMetric: "sleep",
+  });
+  assert.doesNotMatch(
+    withoutBandMetrics,
+    /Shaded band: 3-week assessment window/,
+  );
+  const shortWindow = timelineView(data, analyze(data, 14), {
+    metrics: ["weight", "strength"],
+    week: null,
+    anchor: null,
+    recordMetric: "weight",
+  });
+  assert.doesNotMatch(shortWindow, /Shaded band: 3-week assessment window/);
+});
+
+test("adjustment Investigations link hides on Investigations and hero drops duplicate prescription note", () => {
+  assert.equal(showAdjustmentInvestigationsLink("Overview"), true);
+  assert.equal(showAdjustmentInvestigationsLink("Training"), true);
+  assert.equal(showAdjustmentInvestigationsLink("Investigations"), false);
+
+  const deduped = investigationHeroLead(
+    "Review the evidence, then choose whether to continue the plan or record a review action. No calorie change is prescribed.",
+    "Fallback next step.",
+  );
+  assert.doesNotMatch(deduped, /No new numerical target is prescribed/);
+  assert.match(deduped, /No calorie change is prescribed\. Accepting records/);
+
+  const fallback = investigationHeroLead(
+    undefined,
+    "Review movement and food logging before changing targets.",
+  );
+  assert.match(fallback, /No new numerical target is prescribed\./);
+});
+
+test("timeline date labels align with their corresponding plotted point x coordinates across window lengths", () => {
+  const data = scenario("slowdown");
+  for (const days of [14, 28, 56, 90, 180]) {
+    const a = analyze(data, days);
+    const weeks = weeklyBuckets(data, a);
+    const html = timelineView(data, a, {
+      metrics: ["weight"],
+      week: null,
+      anchor: null,
+      recordMetric: "weight",
+    });
+    const labels = [
+      ...html.matchAll(
+        /<span class="plot-date (plot-date-(?:start|mid|end))" data-date-index="(\d+)" data-date-x="([^"]+)" style="left:([^%]+)%">/g,
+      ),
+    ];
+    assert(labels.length >= 2, `expected at least 2 date labels for ${days}d`);
+    const pointLefts = [
+      ...html.matchAll(
+        /<span aria-hidden="true" class="(?:track-point|selected-point)" style="left:([^%]+)%;/g,
+      ),
+    ].map((m) => Number(m[1]));
+    assert.equal(pointLefts.length, weeks.length);
+    for (const [, posClass, indexStr, xStr, leftStr] of labels) {
+      const i = Number(indexStr);
+      const expectedX = plotX(i, weeks.length);
+      const expectedLeft = (expectedX / 800) * 100;
+      assert(Math.abs(Number(xStr) - expectedX) < 1e-6);
+      assert(Math.abs(Number(leftStr) - expectedLeft) < 1e-6);
+      assert(Math.abs(Number(leftStr) - pointLefts[i]) < 1e-6);
+      assert.equal(
+        posClass,
+        i === 0
+          ? "plot-date-start"
+          : i === weeks.length - 1
+            ? "plot-date-end"
+            : "plot-date-mid",
+      );
+    }
+    if (days === 28) {
+      assert.equal(weeks.length, 4);
+      const mid = labels.find(([, c]) => c === "plot-date-mid");
+      assert(mid);
+      assert.equal(Number(mid[2]), 1);
+      assert(Math.abs(Number(mid[4]) - (plotX(1, 4) / 800) * 100) < 1e-6);
+    }
+  }
 });

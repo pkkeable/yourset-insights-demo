@@ -67,13 +67,22 @@ The dashboard milestone recorded **115 JavaScript tests, 18 product integration 
 
 Standalone plan changes, decision-only choices (including a defer before any saved plan) and review completion use the same admission, owner transaction, evidence revision and receipt boundary. Browser saves, reload and an actual Node process restart preserve their state. Reviews do not change targets, and original snapshots are immutable to the application role. Fresh verification passed **24 product integration checks and 23 authentication checks**. Injected review failure rolled back both the new review and decision transition; attempts to update original decision snapshots were denied. That decision-loop candidate also passed 117 JavaScript tests, including a static-build check that rejects leftover output outside its allowlist.
 
+## Retained installation candidate
+
+A separate [Mac installer](../install/mac/README.md) provides retained Compose
+storage, checksum-verified migrations, manual lifecycle commands and encrypted
+backup/restore rehearsal. It is synthetic-only. Owner enrollment/recovery,
+Keychain custody, an external backup destination, a full Mac restart and a
+reviewed database security update remain gates before personal operation.
+The disposable test launcher still removes only its own test resources.
+No scheduler or personal import is activated by the installer.
+
 ## Not implemented
 
 - Password and lost-authenticator recovery, without MFA bypass.
 - Key custody, permanent key loss, and revocation-retry exhaustion procedures.
-- Reviewed versioned product migrations. Current DDL is disposable setup.
-- A supported service launcher. A development Docker shim stands in, with an
-  authoritative loopback guard that must not be weakened before replacement.
+- A personal-data-ready migration/upgrade procedure. The retained synthetic installer now has a separate versioned baseline; deployment and upgrade recovery remain bounded by its installation guide.
+- A personal-data-ready service launcher. `install/mac/` adds a separate synthetic retained Compose candidate without the shim. The disposable harness and its authoritative loopback guard remain unchanged.
 - CI for private real-service and authentication suites. Public CI covers JavaScript/Python tests, lint, privacy checks and the static demo walkthrough in Chromium. Private database/Auth/browser verification still uses the separate macOS-specific runner; it is not covered by the public CI badge.
 - Backup and restore, export and deletion, retention, redacted monitoring.
 - Any real source integration. Hevy is the first candidate, subject to access
